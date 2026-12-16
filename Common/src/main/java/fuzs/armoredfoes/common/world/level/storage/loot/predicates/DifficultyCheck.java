@@ -30,6 +30,7 @@ public record DifficultyCheck(Difficulty difficulty) implements LootItemConditio
 
     @Override
     public void validate(ValidationContext context) {
+        // NO-OP
     }
 
     @Override

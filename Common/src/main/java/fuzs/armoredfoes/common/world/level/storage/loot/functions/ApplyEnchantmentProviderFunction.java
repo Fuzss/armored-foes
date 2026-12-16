@@ -63,6 +63,7 @@ public class ApplyEnchantmentProviderFunction extends LootItemConditionalFunctio
 
     @Override
     protected void validateCustom(ValidationContext context) {
+        // NO-OP
     }
 
     public static ApplyEnchantmentProviderFunction.Builder fromProvider(HolderGetter<EnchantmentProvider> enchantmentProviders, ResourceKey<EnchantmentProvider> resourceKey) {

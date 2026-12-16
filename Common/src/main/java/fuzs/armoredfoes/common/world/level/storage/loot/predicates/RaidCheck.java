@@ -40,6 +40,7 @@ public record RaidCheck(Optional<IntRangePredicate> waves) implements LootItemCo
 
     @Override
     public void validate(ValidationContext context) {
+        // NO-OP
     }
 
     public static LootItemCondition.Builder raid() {

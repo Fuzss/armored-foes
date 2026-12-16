@@ -51,6 +51,7 @@ public record EffectiveDifficultyCheck(Holder<ContextFloatProvider> chance) impl
 
     @Override
     public void validate(ValidationContext context) {
+        // NO-OP
     }
 
     public static @Nullable DifficultyInstance getCurrentDifficultyAt(LootContext context) {
