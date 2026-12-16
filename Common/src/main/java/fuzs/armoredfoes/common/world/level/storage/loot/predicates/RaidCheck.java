@@ -6,19 +6,20 @@ import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.level.storage.loot.IntRangePredicate;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Optional;
 import java.util.Set;
 
-public record RaidCheck(Optional<IntRangePredicate> waves) implements LootItemCondition {
+public record RaidCheck(Optional<IntRangePredicate> waves) implements LootItemCondition.ContextUser {
     public static final MapCodec<RaidCheck> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                     IntRangePredicate.CODEC.optionalFieldOf("waves").forGetter(RaidCheck::waves))
             .apply(instance, RaidCheck::new));
 
     @Override
-    public MapCodec<? extends LootItemCondition> codec() {
+    public MapCodec<RaidCheck> codec() {
         return MAP_CODEC;
     }
 
@@ -33,8 +34,12 @@ public record RaidCheck(Optional<IntRangePredicate> waves) implements LootItemCo
     }
 
     @Override
-    public Set<ContextKey<?>> getReferencedContextParams() {
+    public Set<ContextKey<?>> requiredContextParams() {
         return Set.of(LootContextParams.THIS_ENTITY);
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
     }
 
     public static LootItemCondition.Builder raid() {

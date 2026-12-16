@@ -8,6 +8,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
@@ -22,13 +23,13 @@ import java.util.Set;
  *
  * @see net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition
  */
-public record EffectiveDifficultyCheck(Holder<ContextFloatProvider> chance) implements LootItemCondition {
+public record EffectiveDifficultyCheck(Holder<ContextFloatProvider> chance) implements LootItemCondition.ContextUser {
     public static final MapCodec<EffectiveDifficultyCheck> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                     ContextFloatProviders.CODEC.fieldOf("chance").forGetter(EffectiveDifficultyCheck::chance))
             .apply(instance, EffectiveDifficultyCheck::new));
 
     @Override
-    public MapCodec<? extends LootItemCondition> codec() {
+    public MapCodec<EffectiveDifficultyCheck> codec() {
         return MAP_CODEC;
     }
 
@@ -44,8 +45,12 @@ public record EffectiveDifficultyCheck(Holder<ContextFloatProvider> chance) impl
     }
 
     @Override
-    public Set<ContextKey<?>> getReferencedContextParams() {
+    public Set<ContextKey<?>> requiredContextParams() {
         return ImmutableSet.of(LootContextParams.ORIGIN);
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
     }
 
     public static @Nullable DifficultyInstance getCurrentDifficultyAt(LootContext context) {

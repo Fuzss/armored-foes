@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.providers.EnchantmentProvider;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -58,6 +59,10 @@ public class ApplyEnchantmentProviderFunction extends LootItemConditionalFunctio
         }
 
         return itemStack;
+    }
+
+    @Override
+    protected void validateCustom(ValidationContext context) {
     }
 
     public static ApplyEnchantmentProviderFunction.Builder fromProvider(HolderGetter<EnchantmentProvider> enchantmentProviders, ResourceKey<EnchantmentProvider> resourceKey) {

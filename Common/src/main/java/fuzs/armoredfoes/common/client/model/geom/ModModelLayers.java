@@ -1,7 +1,7 @@
 package fuzs.armoredfoes.common.client.model.geom;
 
 import fuzs.armoredfoes.common.ArmoredFoes;
-import fuzs.puzzleslib.common.api.client.init.v1.ModelLayerFactory;
+import fuzs.puzzleslib.common.api.client.init.v2.model.ModelLayerFactory;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayerLocation;
