@@ -1,0 +1,8 @@
+{
+  "armoredfoes.configuration.cleared_equipment_slots": "Cleared Equipment Slots",
+  "armoredfoes.configuration.cleared_equipment_slots.button": "Edit",
+  "armoredfoes.configuration.cleared_equipment_slots.tooltip": "§eEquipment slots to clear built-in equipment from before applying equipment from loot table.§r\n§6Default Value: ARMOR§r\n§eAllowed Values: ANY, MAINHAND, OFFHAND, HAND, FEET, LEGS, CHEST, HEAD, ARMOR, BODY, SADDLE§r",
+  "armoredfoes.configuration.section.armoredfoes.server.toml": "%s Server Settings",
+  "armoredfoes.configuration.section.armoredfoes.server.toml.title": "%s Server Configuration",
+  "armoredfoes.configuration.title": "%s Configuration"
+}
